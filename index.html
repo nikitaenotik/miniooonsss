@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ffd93d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Міньйон Ловить Сердечка 💛</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Верхня панель під час гри -->
+    <header id="hud" class="hidden">
+      <div class="hud-left">
+        <div id="score-box" class="pill clickable" title="Тапни 3 рази... ;)">
+          ❤️ <span id="score">0</span>
+        </div>
+        <div id="combo-badge" class="combo hidden">x2 🔥</div>
+      </div>
+      <div class="hud-center" id="lives">❤️❤️❤️</div>
+      <div class="hud-right">
+        <button id="mute-btn" class="icon-btn" aria-label="Звук">🔊</button>
+        <button id="pause-btn" class="icon-btn" aria-label="Пауза">⏸️</button>
+      </div>
+    </header>
+
+    <!-- Ігрове поле -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Головне меню -->
+    <section id="menu-screen" class="overlay">
+      <div class="card menu-card">
+        <div class="hero-emoji">💛</div>
+        <h1>Ловимо сердечка</h1>
+        <p class="subtitle">Маленька гра спеціально для тебе</p>
+
+        <div class="stats-mini">
+          <div><span class="label">Рекорд</span><strong id="menu-high">0</strong></div>
+          <div><span class="label">У банку</span><strong>❤️ <span id="menu-bank">0</span></strong></div>
+          <div><span class="label">Ігор</span><strong id="menu-games">0</strong></div>
+        </div>
+
+        <button id="start-btn" class="btn primary big">Почати гру</button>
+
+        <div class="menu-row">
+          <button id="open-shop-btn" class="btn secondary">🛍️ Магазин</button>
+          <button id="open-coupons-btn" class="btn secondary">🎟️ Купони</button>
+        </div>
+
+        <button id="menu-mute-btn" class="link-btn">🔊 Звук: увімкнено</button>
+      </div>
+    </section>
+
+    <!-- Екран паузи -->
+    <section id="pause-screen" class="overlay hidden">
+      <div class="card">
+        <h2>Пауза</h2>
+        <button id="resume-btn" class="btn primary">Продовжити</button>
+        <button id="pause-menu-btn" class="btn secondary">В меню</button>
+      </div>
+    </section>
+
+    <!-- Кінець гри -->
+    <section id="gameover-screen" class="overlay hidden">
+      <div class="card">
+        <div class="hero-emoji">💛</div>
+        <h2 id="gameover-title">Класна спроба!</h2>
+        <p id="compliment-text" class="compliment"></p>
+
+        <div class="stats-mini">
+          <div><span class="label">За раунд</span><strong id="go-score">0</strong></div>
+          <div><span class="label">Рекорд</span><strong id="go-high">0</strong></div>
+          <div><span class="label">У банку</span><strong>❤️ <span id="go-bank">0</span></strong></div>
+        </div>
+
+        <div id="new-record-banner" class="banner hidden">🎉 Новий рекорд!</div>
+
+        <button id="restart-btn" class="btn primary big">Зіграти ще</button>
+        <div class="menu-row">
+          <button id="go-shop-btn" class="btn secondary">🛍️ Магазин</button>
+          <button id="go-menu-btn" class="btn secondary">🏠 Меню</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Магазин скінів та фонів -->
+    <section id="shop-screen" class="overlay hidden">
+      <div class="card wide">
+        <div class="modal-header">
+          <h2>🛍️ Магазин</h2>
+          <div class="pill">❤️ <span id="shop-bank">0</span></div>
+        </div>
+
+        <h3>Скіни міньйона</h3>
+        <div id="skins-list" class="grid"></div>
+
+        <h3>Фони гри</h3>
+        <div id="bgs-list" class="grid"></div>
+
+        <button class="btn secondary close-modal" data-close="shop-screen">Назад</button>
+      </div>
+    </section>
+
+    <!-- Магазин реальних купонів -->
+    <section id="coupons-screen" class="overlay hidden">
+      <div class="card wide">
+        <div class="modal-header">
+          <h2>🎟️ Реальні купони</h2>
+          <div class="pill">❤️ <span id="coupons-bank">0</span></div>
+        </div>
+        <p class="subtitle">Збирай сердечка та міняй їх на приємності від мене</p>
+        <div id="coupons-list" class="coupons-grid"></div>
+        <button class="btn secondary close-modal" data-close="coupons-screen">Назад</button>
+      </div>
+    </section>
+
+    <!-- Секретна пасхалка -->
+    <section id="secret-screen" class="overlay hidden">
+      <div class="card">
+        <div class="hero-emoji">🤫💛</div>
+        <h2>Ти знайшла секретик!</h2>
+        <p class="compliment" id="secret-text"></p>
+        <button class="btn primary close-modal" data-close="secret-screen">Обійняти у відповідь</button>
+      </div>
+    </section>
+
+    <!-- Тост-сповіщення (комплімент кожні 50 очок, новий купон тощо) -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
